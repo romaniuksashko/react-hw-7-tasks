@@ -1,18 +1,26 @@
 import { Component } from "react";
 import { nanoid } from 'nanoid';
 
+import { Adding } from "./TaskList.style";
+import { Input } from "./TaskList.style";
+import { Button } from "./TaskList.style";
+
+import { Cell } from "./TaskList.style";
+import { HeadCell } from "./TaskList.style";
+
+
 class TaskList extends Component {
   state = {
     inputText: "",
     tasks: [{
       id: nanoid(2),
-      text: "Go to the cinema"
+      text: "Піти в кінотеатр"
     }, {
       id: nanoid(2),
-      text: "Do homework"
+      text: "Зробити домашнє"
     }, {
       id: nanoid(2),
-      text: "Read a book"
+      text: "Прочитати книгу"
     }]
   }
 
@@ -45,27 +53,40 @@ class TaskList extends Component {
   }
 
   render() {
+    const { inputText, tasks } = this.state;
+
     return (
       <>
-        <input
-          type="text"
-          value={this.state.inputText}
-          onChange={this.handleInput}
-        />
-        <button type="button" onClick={this.handleAdd}>Додати</button>
-        <ul>
-          {this.state.tasks.map(({ id, text }) => {
+        <Adding>
+          <Input
+            type="text"
+            value={inputText}
+            onChange={this.handleInput}
+            placeholder="Напишіть своє завдання"
+          />
+          <Button type="button" onClick={this.handleAdd}>Додати</Button>          
+        </Adding>
+
+        <table>
+          <thead>
+            <tr>
+              <HeadCell>Id</HeadCell>
+              <HeadCell>Завдання</HeadCell>
+              <HeadCell>Дії</HeadCell>
+            </tr>
+          </thead>
+          <tbody>
+          {tasks.map(({ id, text }) => {
             return (
-              <li key={id}>
-                <p>{id}</p>
-                <p>{text}</p>
-                <button type="button" onClick={() => this.handleDelete(id)}>
-                  Видалити
-                </button>
-              </li>
-            );
-          })}
-        </ul>
+                <tr key={id}>
+                  <Cell>{id}</Cell>
+                  <Cell>{text}</Cell>
+                  <Cell><button type="button" onClick={() => this.handleDelete(id)}>Видалити</button></Cell>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
       </>
     );
   }

@@ -1,18 +1,23 @@
 {
-  "name": "hw-6",
+  "name": "react-hw-7-tasks",
   "private": true,
   "version": "0.0.0",
   "type": "module",
+  "homepage": "https://romaniuksashko.github.io/react-hw-7-tasks/",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "predeploy": "npm run build",
+    "deploy": "gh-pages -d dist",
     "lint": "eslint .",
     "preview": "vite preview"
   },
   "dependencies": {
+    "gh-pages": "^6.3.0",
     "nanoid": "^5.1.11",
     "react": "^19.2.5",
-    "react-dom": "^19.2.5"
+    "react-dom": "^19.2.5",
+    "styled-components": "^6.4.1"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
